@@ -153,10 +153,9 @@ st.caption("Buat soal pilihan ganda dari materi PDF atau teks, lalu ekspor ke GI
 
 with st.sidebar:
     st.header("Pengaturan AI")
-    api_key = st.text_input("API Key", value=get_api_key(), type="password",
-                            help="Masukkan API key penyedia LLM. Kunci hanya digunakan saat sesi ini berjalan.")
-    base_url = st.text_input("Base URL API", value=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"))
-    model = st.text_input("Nama model", value=os.getenv("LLM_MODEL", "llama-3.3-70b-versatile"))
+    api_key = get_api_key()
+    base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    model = "gemini-3.5-flash-lite"
     st.caption("Gunakan penyedia API yang kompatibel dengan format OpenAI. Jangan bagikan API key kepada siapa pun.")
 
 left, right = st.columns([1, 1])
